@@ -30,13 +30,13 @@ export class Home {
     if (!this.adminUnlocked && prompt('Admin password') !== 'Varam@8421') { alert('Wrong password'); return; }
 this.adminUnlocked = true;
   this.step = 7;
-  const res = await fetch('http://127.0.0.1:5000/api/bookings');
+  const res = await fetch('https://motor-service-e8lz.onrender.com/api/bookings');
   const data = await res.json();
   this.adminBookings = [...data].reverse();
   this.cdr.detectChanges();
 }
 async deleteBooking(id: number) {
-  await fetch('http://127.0.0.1:5000/api/bookings/' + id, { method: 'DELETE' });
+  await fetch('https://motor-service-e8lz.onrender.com/api/bookings/' + id, { method: 'DELETE' });
   this.openAdmin();
 }
   constructor() {
@@ -61,7 +61,7 @@ async deleteBooking(id: number) {
       this.phone = user.phone;
       this.village = user.village;
     }
-    fetch('http://127.0.0.1:5000/api/bookings')
+    fetch('https://motor-service-e8lz.onrender.com/api/bookings')
   .then(res => res.json())
   .then((data: any[]) => {
     const b = data.reverse().find(x => x.phone == this.phone);
@@ -202,7 +202,7 @@ async deleteBooking(id: number) {
     };
 
     try {
-  const res = await fetch('http://127.0.0.1:5000/api/bookings', {
+  const res = await fetch('https://motor-service-e8lz.onrender.com/api/bookings', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(booking)

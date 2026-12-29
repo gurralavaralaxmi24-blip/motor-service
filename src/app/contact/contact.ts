@@ -26,7 +26,7 @@ export class Contact {
     this.error = '';
 
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/bookings', {
+      const res = await fetch('https://motor-service-e8lz.onrender.com/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(this.form)
