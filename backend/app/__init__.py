@@ -1,12 +1,12 @@
 from flask import Flask
 from flask_cors import CORS
-from app.config import Config
+from app.config import config
 from app.database.db import init_db
 from app.routes import booking_routes, admin_routes, service_routes
 
 def create_app():
     app = Flask(__name__)
-    app.config.from_object(Config)
+    app.config.from_object(config)
     CORS(app)
 
     init_db()
