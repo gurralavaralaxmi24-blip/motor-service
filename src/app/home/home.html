@@ -93,7 +93,8 @@
 
     <button (click)="submitBooking()">Book Now / ఇప్పుడే బుక్ చేయండి</button>
     <button class="link-btn" (click)="goMyBooking()">My Booking / నా బుకింగ్</button>
-    <button class="link-btn" (click)="openAdmin()">Admin Bookings</button>
+    @if (loginPhone === '9398982010'){
+    <button class="link-btn" (click)="openAdmin()">Admin Bookings</button>}
   </div>
 }
 

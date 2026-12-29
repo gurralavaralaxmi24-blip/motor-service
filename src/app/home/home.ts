@@ -26,7 +26,9 @@ export class Home {
   password = '';
   adminUnlocked = false;
 
-  async openAdmin() {
+  async openAdmin () {
+    if (this.loginPhone !== '9398982010')
+    { return;}
     if (!this.adminUnlocked && prompt('Admin password') !== 'Varam@8421') { alert('Wrong password'); return; }
 this.adminUnlocked = true;
   this.step = 7;
