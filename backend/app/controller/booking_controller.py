@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from app.service.booking_service import create_new_booking, list_bookings
+from app.service.booking_service import create_booking as create_new_booking, get_bookings as list_bookings, delete_booking
 
 booking_bp = Blueprint("booking", __name__)
 
