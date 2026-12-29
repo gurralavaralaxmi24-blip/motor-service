@@ -13,3 +13,7 @@ def create_booking():
 def get_bookings():
     bookings = list_bookings()
     return jsonify(bookings), 200
+def delete_booking(booking_id):
+    from app.service.booking_service import delete_booking as remove_booking
+    result = remove_booking(booking_id)
+    return jsonify(result)

@@ -1,7 +1,6 @@
 from flask import Blueprint
-from app.controller import admin_controller
+from app.controller import auth_controller
 
-bp = Blueprint('admin', __name__)
+admin_bp = Blueprint("admin", __name__)
 
-bp.route('/api/admin/login', methods=['POST'])(
-    admin_controller.login)
+admin_bp.route("/login", methods=["POST"])(auth_controller.admin_login)
