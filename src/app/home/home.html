@@ -1,0 +1,198 @@
+@if (step === 0) {
+  <div class="real-poster">
+    <img src="poster.jpg" alt="Bore Motor Repair Poster">
+    <button (click)="step = 1">Enter / ప్రవేశించండి</button>
+  </div>
+}
+
+@if (step === 1) {
+  <div class="poster">
+    <p class="small">Welcome / స్వాగతం</p>
+    <h1>Bore Motor Repair Service</h1>
+    <h2>బోరు మోటార్ రిపేర్ సర్వీస్</h2>
+    <p class="poster-text">
+      Motor repair, motor lifting, bore service<br>
+      మోటార్ రిపేర్, మోటార్ ఎత్తడం, బోరు సర్వీస్
+    </p>
+    <button (click)="enterWebsite()">Enter / ప్రవేశించండి</button>
+  </div>
+}
+
+@if (step === 2) {
+  <div class="login-page">
+    <h2>Login / లాగిన్</h2>
+    <p class="sub">Enter your phone number and password.</p>
+    <p class="sub">మీ ఫోన్ నంబర్ మరియు పాస్‌వర్డ్ ఇవ్వండి.</p>
+
+    <label>Phone Number / ఫోన్ నంబర్</label>
+    <input type="tel" [(ngModel)]="loginPhone" placeholder="10 digit number / 10 అంకెల నంబర్">
+
+    <label>Password / పాస్‌వర్డ్</label>
+    <input type="password" [(ngModel)]="loginPassword" placeholder="Your password / మీ పాస్‌వర్డ్">
+
+    <button (click)="login()">Login / లాగిన్</button>
+
+    <p class="new-user">New user? / కొత్త వినియోగదారులా?</p>
+    <button class="link-btn" (click)="goCreateAccount()">Create Account / ఖాతా సృష్టించండి</button>
+  </div>
+}
+
+@if (step === 3) {
+  <div class="login-page">
+    <h2>Create Account / ఖాతా సృష్టించండి</h2>
+    <p class="sub">Fill your details.</p>
+    <p class="sub">మీ వివరాలు ఇవ్వండి.</p>
+
+    <label>Name / పేరు</label>
+    <input type="text" [(ngModel)]="name" placeholder="Your name / మీ పేరు">
+
+    <label>Phone Number / ఫోన్ నంబర్</label>
+    <input type="tel" [(ngModel)]="phone" placeholder="10 digit number / 10 అంకెల నంబర్">
+
+    <label>Village / ఊరు</label>
+    <input type="text" [(ngModel)]="village" placeholder="Your village / మీ ఊరు">
+
+    <label>Create Password / పాస్‌వర్డ్ సృష్టించండి</label>
+    <input type="password" [(ngModel)]="password" placeholder="New password / కొత్త పాస్‌వర్డ్">
+
+    <button (click)="createAccount()">Create Account / ఖాతా సృష్టించండి</button>
+
+    <p class="new-user">Already account unda? / ఇప్పటికే ఖాతా ఉందా?</p>
+    <button class="link-btn" (click)="goLogin()">Login / లాగిన్</button>
+  </div>
+}
+
+@if (step === 4) {
+  <div class="login-page">
+    <h2>Book Service / సర్వీస్ బుక్ చేయండి</h2>
+    <p class="sub">Fill your booking details.</p>
+    <p class="sub">మీ బుకింగ్ వివరాలు ఇవ్వండి.</p>
+
+    <label>Name / పేరు</label>
+    <input type="text" [(ngModel)]="name" placeholder="Your name / మీ పేరు">
+
+    <label>Phone Number / ఫోన్ నంబర్</label>
+    <input type="tel" [(ngModel)]="phone" placeholder="10 digit number / 10 అంకెల నంబర్">
+
+    <label>Village / ఊరు</label>
+    <input type="text" [(ngModel)]="village" placeholder="Your village / మీ ఊరు">
+
+    <label>Bore Depth / బోరు లోతు</label>
+    <input type="text" [(ngModel)]="depth" placeholder="Example: 500 feet / ఉదాహరణ: 500 అడుగులు">
+
+    <label>Motor Type / మోటార్ రకం</label>
+    <select [(ngModel)]="motorType">
+      <option value="">Select / ఎంచుకోండి</option>
+      <option>Single Phase Motor / సింగిల్ ఫేజ్ మోటార్</option>
+      <option>Three Phase Motor / త్రీ ఫేజ్ మోటార్</option>
+      <option>Don't Know / తెలియదు</option>
+    </select>
+
+    <label>What is the Problem? / సమస్య ఏమిటి?</label>
+    <textarea [(ngModel)]="problem" placeholder="Write your problem / మీ సమస్య రాయండి"></textarea>
+
+    <button (click)="submitBooking()">Book Now / ఇప్పుడే బుక్ చేయండి</button>
+    <button class="link-btn" (click)="goMyBooking()">My Booking / నా బుకింగ్</button>
+    <button class="link-btn" (click)="openAdmin()">Admin Bookings</button>
+  </div>
+}
+
+@if (step === 5) {
+  <div class="login-page">
+    <h2>My Booking / నా బుకింగ్</h2>
+
+    @if (booked) {
+      <div class="success">
+        <h3>✅ Booking Success / బుకింగ్ విజయవంతమైంది</h3>
+        <p><b>Name / పేరు:</b> {{ name }}</p>
+        <p><b>Phone / ఫోన్:</b> {{ phone }}</p>
+        <p><b>Village / ఊరు:</b> {{ village }}</p>
+        <p><b>Bore Depth / బోరు లోతు:</b> {{ depth }}</p>
+        <p><b>Motor Type / మోటార్ రకం:</b> {{ motorType }}</p>
+        <p><b>Problem / సమస్య:</b> {{ problem }}</p>
+      </div>
+
+      <p class="sub">We will call you soon. / త్వరలో మేము మీకు కాల్ చేస్తాం.</p>
+
+      <button class="whatsapp-btn" (click)="sendWhatsApp()">💬 WhatsApp lo Pampandi / వాట్సాప్‌లో పంపండి</button>
+      <button class="cancel-btn" (click)="cancelBooking()">Cancel Booking / బుకింగ్ రద్దు చేయండి</button>
+    } @else {
+      <p class="sub">No booking yet. / ఇంకా బుకింగ్ లేదు.</p>
+    }
+
+    <button (click)="goBooking()">Book Service / సర్వీస్ బుక్ చేయండి</button>
+    <button class="link-btn" (click)="goWebsite()">Go to Website / వెబ్‌సైట్‌కు వెళ్ళండి</button>
+  </div>
+}
+
+@if (step === 6) {
+  <div class="welcome" id="home">
+    <h2>Welcome / స్వాగతం</h2>
+    <p>Bore Motor Repair Service</p>
+    <p>బోరు మోటార్ రిపేర్ సర్వీస్</p>
+
+    <button (click)="goBooking()">Book Service / సర్వీస్ బుక్ చేయండి</button>
+    <button class="link-btn" (click)="goMyBooking()">My Booking / నా బుకింగ్</button>
+    <a class="call-btn" href="tel:+919912433579">📞 Call Now / ఇప్పుడే కాల్ చేయండి: 9912433579</a>
+    <button class="cancel-btn" (click)="logout()">Logout / లాగౌట్</button>
+  </div>
+
+  <div class="section" id="services">
+    <h2>Our Services / మా సేవలు</h2>
+    <div class="home-cards">
+      <div class="home-card">
+        <h3>🔧 Motor Repair</h3>
+        <p>మోటార్ రిపేర్</p>
+        <p>All types of bore motor repair</p>
+      </div>
+      <div class="home-card">
+        <h3>⬆️ Motor Lifting</h3>
+        <p>మోటార్ ఎత్తడం</p>
+        <p>Motor lifting and fitting</p>
+      </div>
+      <div class="home-card">
+        <h3>💧 Bore Service</h3>
+        <p>బోరు సర్వీస్</p>
+        <p>Bore cleaning and service</p>
+      </div>
+      <div class="home-card">
+        <h3>⚡ Starter Repair</h3>
+        <p>స్టార్టర్ రిపేర్</p>
+        <p>Starter and panel repair</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="about">
+    <h2>About Us / మా గురించి</h2>
+    <p>We repair bore motors in villages near Nizamabad.</p>
+    <p>నిజామాబాద్ దగ్గర ఊళ్లలో బోరు మోటార్లు రిపేర్ చేస్తాం.</p>
+    <p>Call us, we will come to your village.</p>
+    <p>మాకు కాల్ చేయండి, మీ ఊరికి వస్తాం.</p>
+  </div>
+
+  <div class="section" id="contact">
+    <h2>Contact / సంప్రదించండి</h2>
+    <p>📞 Phone / ఫోన్: 9912433579</p>
+    <p>📍 Nizamabad, Telangana</p>
+    <a class="call-btn" href="https://wa.me/919912433579" target="_blank">💬 WhatsApp Cheyandi / వాట్సాప్ చేయండి</a>
+  </div>
+}
+@if (step === 7) {
+<div class="section">
+  <h2>Admin Bookings</h2>
+  @for (b of adminBookings; track b.id) {
+    <div class="home-card">
+      <p><b>Name:</b> {{b.name}}</p>
+      <p><b>Phone:</b> {{b.phone}}</p>
+      <p><b>Village:</b> {{b.vehicle}}</p>
+      <p><b>Depth:</b> {{b.date}}</p>
+      <p><b>Motor:</b> {{b.service}}</p>
+      <p><b>Problem:</b> {{b.message}}</p>
+      <button class="link-btn" (click)="deleteBooking(b.id)">Delete</button>
+      <a class="link-btn" href="tel:{{b.phone}}">Call</a>
+    </div>
+  }
+  <button class="link-btn" (click)="step = 6">Back</button>
+</div>
+}

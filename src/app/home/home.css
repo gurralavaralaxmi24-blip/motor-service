@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+
+.poster {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #fff3e0;
+  padding: 40px 20px;
+}
+
+.poster h1 {
+  font-size: 48px;
+  color: #e67e00;
+  margin: 10px 0;
+}
+
+.poster h2 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.poster .small {
+  color: #e67e00;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.poster-text {
+  color: #444;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.poster button,
+.login-page button,
+.welcome button {
+  background: orange;
+  color: black;
+  border: none;
+  padding: 15px 35px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.poster button {
+  width: auto;
+}
+
+.login-page {
+  max-width: 500px;
+  width: calc(100% - 30px);
+  margin: 40px auto;
+  background: white;
+  padding: 35px 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.login-page h2 {
+  text-align: center;
+  color: #e67e00;
+  margin-top: 0;
+}
+
+.login-page label {
+  font-weight: bold;
+  margin: 15px 0 6px;
+}
+
+.login-page input,
+.login-page select,
+.login-page textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.login-page textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.login-page button {
+  margin-top: 20px;
+}
+
+.sub {
+  text-align: center;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+.new-user {
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+.link-btn {
+  background: white !important;
+  color: #e67e00 !important;
+  border: 2px solid orange !important;
+}
+
+.success {
+  background: #e8f5e9;
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.whatsapp-btn {
+  background: #25d366 !important;
+  color: white !important;
+}
+
+.cancel-btn {
+  background: #d32f2f !important;
+  color: white !important;
+}
+
+.welcome {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  text-align: center;
+  padding: 40px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+.welcome h2 {
+  font-size: 38px;
+  color: #e67e00;
+  margin-bottom: 15px;
+}
+
+.welcome p {
+  font-size: 18px;
+  color: #444;
+}
+
+.welcome button {
+  display: block;
+  max-width: 450px;
+  margin: 15px auto;
+}
+
+.section {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+  line-height: 1.7;
+}
+
+.section h2 {
+  color: #e67e00;
+}
+
+.home-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.home-card {
+  background: #f5f5f5;
+  width: 190px;
+  padding: 20px 10px;
+  border-radius: 10px;
+}
+
+.home-card h3 {
+  color: #e67e00;
+}
+
+.call-btn {
+  display: block;
+  max-width: 450px;
+  margin: 15px auto;
+  background: black;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 17px;
+  text-align: center;
+}
+
+.real-poster {
+  text-align: center;
+  padding: 20px;
+}
+
+.real-poster img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.real-poster button {
+  display: block;
+  margin: 20px auto;
+  background: orange;
+  color: black;
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .poster h1 {
+    font-size: 34px;
+  }
+
+  .poster h2 {
+    font-size: 24px;
+  }
+
+  .login-page {
+    margin: 25px auto;
+    padding: 25px 20px;
+  }
+
+  .welcome {
+    margin: 25px 15px;
+    padding: 30px 15px;
+  }
+
+  .section {
+    margin: 25px 15px;
+    padding: 30px 15px;
+  }
+
+  .welcome h2 {
+    font-size: 30px;
+  }
+
+  .home-card {
+    width: 100%;
+  }
+}

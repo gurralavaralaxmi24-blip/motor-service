@@ -1,0 +1,71 @@
+<section class="contact">
+    <h2>Contact Us / మమ్మల్ని సంప్రదించండి</h2>
+  <p>Do you have a borewell problem? Call us now.</p>
+  <p>మీకు బోరువెల్ సమస్య ఉందా? ఇప్పుడే మాకు కాల్ చేయండి.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>📞 Call Us / కాల్ చేయండి</h3>
+      <p>9912433579</p>
+      <a class="btn" href="tel:+919912433579">Call Now / ఇప్పుడే కాల్ చేయండి</a>
+    </div>
+
+    <div class="card">
+      <h3>💬 WhatsApp / వాట్సాప్</h3>
+      <p>Send your borewell problem on WhatsApp.</p>
+      <p>మీ బోరువెల్ సమస్యను వాట్సాప్‌లో పంపండి.</p>
+      <a class="btn green" href="https://wa.me/919912433579" target="_blank">WhatsApp Cheyandi / వాట్సాప్ చేయండి</a>
+    </div>
+
+    <div class="card">
+      <h3>📍 Service Area / సేవా ప్రాంతం</h3>
+      <p>We come to your village for borewell repair.</p>
+      <p>బోరువెల్ రిపేర్ కోసం మేము మీ ఊరికి వస్తాం.</p>
+    </div>
+
+    <div class="card">
+      <h3>🕐 Working Time / పని సమయం</h3>
+      <p>Call us any time for borewell problems.</p>
+      <p>బోరువెల్ సమస్యల కోసం ఎప్పుడైనా కాల్ చేయండి.</p>
+    </div>
+  </div>
+</section>
+<section style="max-width:600px;margin:40px auto;padding:20px;">
+  <h2>Book a Service</h2>
+
+  <form (ngSubmit)="submit()">
+    <input [(ngModel)]="form.name" name="name" placeholder="Your Name" required
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <input [(ngModel)]="form.phone" name="phone" placeholder="Phone Number" required
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <input [(ngModel)]="form.vehicle" name="vehicle" placeholder="Vehicle (Example: Swift, Activa)" required
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <select [(ngModel)]="form.service" name="service" required
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+      <option value="">Select Service</option>
+      <option>General Service</option>
+      <option>Oil Change</option>
+      <option>Brake Service</option>
+      <option>Battery</option>
+      <option>AC Service</option>
+      <option>Other</option>
+    </select>
+
+    <input type="date" [(ngModel)]="form.date" name="date" required
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <textarea [(ngModel)]="form.message" name="message" placeholder="Problem / Message"
+      style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"></textarea>
+
+    <button type="submit"
+      style="width:100%;padding:14px;background:#f59e0b;border:0;font-weight:bold;cursor:pointer;">
+      Book Now
+    </button>
+  </form>
+
+  <p *ngIf="success" style="color:green;font-weight:bold;">{{ success }}</p>
+  <p *ngIf="error" style="color:red;font-weight:bold;">{{ error }}</p>
+</section>

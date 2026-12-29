@@ -1,0 +1,15 @@
+from flask import Blueprint, request, jsonify
+from app.service.booking_service import create_new_booking, list_bookings
+
+booking_bp = Blueprint("booking", __name__)
+
+@booking_bp.route("/bookings", methods=["POST"])
+def create_booking():
+    data = request.get_json()
+    booking = create_new_booking(data)
+    return jsonify(booking), 201
+
+@booking_bp.route("/bookings", methods=["GET"])
+def get_bookings():
+    bookings = list_bookings()
+    return jsonify(bookings), 200
